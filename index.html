@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>FolkStory · Quà lưu niệm kể chuyện tranh dân gian</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Noto+Serif:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3eedc;--card:#fbf8ec;--ink:#23211f;--mute:#5d574c;--line:#d9d0b4;--gold:#e3b23c;--on:#fff}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14201e;--card:#1c2b28;--ink:#f1ead4;--mute:#b4ae9a;--line:#34463f;--on:#14201e}}
+body{--acc:#c23b2a}
+body[data-s="xuan"]{--acc:#c23b2a}body[data-s="he"]{--acc:#2a7f70}body[data-s="thu"]{--acc:#8a5a1c}body[data-s="dong"]{--acc:#8c2f28}
+@media (prefers-color-scheme:dark){body{--acc:#ee7a67}body[data-s="xuan"]{--acc:#ee7a67}body[data-s="he"]{--acc:#7cc7b6}body[data-s="thu"]{--acc:#e8bf56}body[data-s="dong"]{--acc:#e58f7e}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 "Be Vietnam Pro",system-ui,sans-serif}
+a{color:inherit}
+header{border-bottom:2px solid var(--ink);background:var(--card)}
+.bar{max-width:860px;margin:0 auto;padding:12px 18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.logo{font:700 22px "Noto Serif",Georgia,serif;text-decoration:none;color:var(--acc)}
+nav{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px}
+nav a{text-decoration:none;padding:2px 0;border-bottom:2px solid transparent}
+nav a[aria-current="page"]{border-color:var(--acc);font-weight:600}
+.lang{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
+.lang button{font:600 13px inherit;font-family:inherit;border:0;background:none;color:var(--ink);padding:4px 13px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+main{max-width:860px;margin:0 auto;padding:26px 18px 56px}
+h1,h2{font-family:"Noto Serif",Georgia,serif;line-height:1.2}
+h1{font-size:clamp(32px,7vw,48px);margin:0 0 10px;color:var(--acc)}
+h2{font-size:24px;margin:34px 0 12px}
+.lead{max-width:60ch;color:var(--mute);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.s{display:block;text-decoration:none;border:2px solid var(--ink);border-radius:6px;background:var(--card);overflow:hidden}
+.s:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.s svg{display:block;width:100%;height:auto}
+.s div{padding:10px 14px 14px}.s b{display:block;font:700 18px "Noto Serif",serif}.s small{color:var(--mute);font-size:14px}
+.pts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.pts p{margin:0;padding:12px 16px;border-left:5px solid var(--gold);background:var(--card)}
+.art{border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:var(--card)}
+.art>svg{display:block;width:100%;height:auto}
+.in{padding:8px 22px 22px}
+.theme{margin:0;color:var(--mute)}
+.player{margin:18px 0;display:flex;align-items:center;gap:16px}
+#play{flex:none;width:74px;height:74px;border-radius:50%;border:2px solid var(--ink);background:var(--acc);cursor:pointer;display:grid;place-items:center;box-shadow:4px 4px 0 var(--ink)}
+#play:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+#play svg{width:30px;height:30px;fill:var(--on)}
+.pl{flex:1;min-width:0}.pl b{display:block;font-weight:600}.pl small{color:var(--mute);font-size:14px}
+.pb{height:6px;background:var(--line);border-radius:3px;margin-top:9px;overflow:hidden}.pb i{display:block;height:100%;width:0;background:var(--acc)}
+.story p{max-width:62ch;margin:0 0 14px}
+.story p:first-child::first-letter{font:700 2.3em/.9 "Noto Serif",serif;color:var(--acc);float:left;padding:4px 8px 0 0}
+.btn{font:600 14px "Be Vietnam Pro",sans-serif;background:none;color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:7px 16px;cursor:pointer}
+ul.pr{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+ul.pr li{padding:10px 14px;border:1.5px solid var(--line);border-radius:6px;font-size:15.5px}
+ul.pr b{color:var(--acc)}
+.pn{display:flex;justify-content:space-between;margin-top:30px;font-weight:600}
+footer{max-width:860px;margin:0 auto;padding:0 18px 40px;text-align:center;color:var(--mute);font-size:14px}
+footer em{display:block;font:italic 400 17px "Noto Serif",serif;color:var(--ink)}
+[data-lang="vi"] .en,[data-lang="en"] .vi{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-lang="vi" data-s="">
+<header><div class="bar"><a class="logo" href="#">FolkStory</a>
+<nav id="nav"></nav>
+<div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button data-l="vi" aria-pressed="true">VI</button><button data-l="en" aria-pressed="false">EN</button></div></div></header>
+<main id="main"></main>
+<footer><em>A little piece of Vietnam on the road.</em><span class="vi">Gieo một mầm xanh văn hóa Việt · Dự án FolkStory, môn Đổi mới sáng tạo và khởi nghiệp</span><span class="en">Plant a seed of Vietnamese culture · FolkStory project</span></footer>
+
+<script>
+(function(){
+var T=function(v,e){return '<span class="vi">'+v+'</span><span class="en">'+e+'</span>'};
+var SV={
+xuan:'<rect width="400" height="230" fill="#d9553f"/><circle cx="320" cy="60" r="34" fill="#e3b23c" stroke="#23211f" stroke-width="3"/><path d="M0 200q90-70 170-40t110-60 120-30" fill="none" stroke="#23211f" stroke-width="7" stroke-linecap="round"/><g fill="#f7b2c0" stroke="#23211f" stroke-width="2.5"><circle cx="60" cy="150" r="14"/><circle cx="130" cy="120" r="12"/><circle cx="200" cy="140" r="15"/><circle cx="270" cy="88" r="12"/><circle cx="350" cy="112" r="13"/></g><g fill="#e3b23c"><circle cx="60" cy="150" r="4"/><circle cx="200" cy="140" r="4"/><circle cx="130" cy="120" r="3.5"/></g><rect x="150" y="165" width="46" height="58" rx="4" fill="#c23b2a" stroke="#23211f" stroke-width="3" transform="rotate(-8 173 194)"/><circle cx="173" cy="194" r="9" fill="#e3b23c" stroke="#23211f" stroke-width="2.5"/>',
+he:'<rect width="400" height="230" fill="#8fc9bd"/><circle cx="322" cy="56" r="30" fill="#e3b23c" stroke="#23211f" stroke-width="3"/><g fill="none" stroke="#fbf8ec" stroke-width="3" stroke-linecap="round"><path d="M40 50q14-12 28 0t28 0"/><path d="M120 86q12-10 24 0t24 0"/></g><path d="M0 168q100-46 200-10t200-14V230H0z" fill="#4fa595" stroke="#23211f" stroke-width="3"/><path d="M0 196q120-26 230-4t170-8V230H0z" fill="#c23b2a" stroke="#23211f" stroke-width="3"/><g stroke="#23211f" stroke-width="3" stroke-linejoin="round"><path d="M104 146q0-30 40-32h86q40 2 40 34 0 30-24 32h-8l-4 24h-16l-2-24h-62l-4 24h-16l-4-24q-28-4-28-34z" fill="#3a3733"/><path d="M236 126q30-14 46 4 8 14-6 26-22 8-44-2z" fill="#4a4641"/><circle cx="168" cy="82" r="14" fill="#e8c08a"/><path d="M150 74q18-26 36 0z" fill="#e3b23c"/><path d="M154 96q-8 22-2 36h34q6-18-2-36z" fill="#fbf8ec"/><path d="M186 104l30-14" fill="none"/></g>',
+thu:'<rect width="400" height="230" fill="#2d4a5a"/><circle cx="110" cy="70" r="46" fill="#f3e6a8" stroke="#23211f" stroke-width="3"/><g fill="#fbf8ec" opacity=".8"><circle cx="300" cy="40" r="2"/><circle cx="350" cy="90" r="2.5"/><circle cx="240" cy="70" r="2"/></g><path d="M0 190q100-34 200-8t200-10V230H0z" fill="#4c6b4f" stroke="#23211f" stroke-width="3"/><g stroke="#23211f" stroke-width="3" stroke-linejoin="round"><path d="M230 120q-30 0-30 30t50 28q36-4 36-30-6-28-56-28z" fill="#e8913a"/><path d="M286 146l30-16v40z" fill="#e3b23c"/><path d="M226 112l-16 28 14-6z" fill="#e3b23c"/></g><circle cx="222" cy="144" r="4" fill="#23211f"/><path d="M250 120v-34" stroke="#23211f" stroke-width="3"/>',
+dong:'<rect width="400" height="230" fill="#e7d9bc"/><circle cx="320" cy="58" r="26" fill="#fbf8ec" stroke="#23211f" stroke-width="3"/><path d="M0 190h400v40H0z" fill="#3a3733"/><g stroke="#23211f" stroke-width="3" stroke-linejoin="round"><path d="M110 170q-6-50 40-62 44-8 76 8 34 16 22 54z" fill="#a8452f"/><circle cx="238" cy="104" r="22" fill="#a8452f"/><path d="M232 80q8-18 16-4 6-14 12 2z" fill="#c23b2a"/><path d="M258 104l22 6-22 8z" fill="#e3b23c"/><circle cx="130" cy="188" r="15" fill="#e3b23c"/><circle cx="176" cy="192" r="13" fill="#e3b23c"/><circle cx="216" cy="190" r="14" fill="#e3b23c"/></g><circle cx="244" cy="100" r="3" fill="#23211f"/>'};
+var SC={xuan:'<svg viewBox="0 0 400 230" role="img" aria-label="Tranh Xuân">',he:'',thu:'',dong:''};
+function svg(k,lbl){return '<svg viewBox="0 0 400 230" role="img" aria-label="'+lbl+'">'+SV[k]+'</svg>'}
+
+var D={
+xuan:{n:['Mùa Xuân & Tết','Spring & Tết'],t:['Cát tường & Khởi sinh','Fortune & New Beginnings'],p:['Đám cưới chuột','The Mice’s Wedding'],ins:['Đàn tranh','Đàn tranh (zither)'],
+ sub:['Dịp cận Tết, quà tặng đầu xuân','For Tết and gifts at the start of the year'],type:'pluck',B:.72,
+ sc:'G4:1 C5:1 D5:1 F5:1 G5:2 F5:1 D5:1 C5:2 D5:1 F5:1 G5:1 A5:1 C6:2 A5:1 G5:1 F5:2 D5:1 C5:1 D5:1 F5:1 G5:3',
+ st:['Đêm giao thừa','The Night Before Tết'],
+ v:['Đêm giao thừa, cả xóm chuột rộn ràng như mở hội. Chú rể mang gà làm lễ vật, cô dâu ôm bao lì xì đỏ tươi, bước theo tiếng đàn tranh.','Gần đến cổng làng, đoàn rước gặp chú mèo ngồi chắn lối. Ai cũng im thin thít. Chú chuột già đành đặt gói quà xuống và cúi chào thật lễ phép.','Mèo nhìn món quà, rồi nhìn nụ cười run run của cả đoàn. “Năm mới rồi”, mèo nói, “ai cũng đáng được sum vầy.” Chú nhường đường, còn đi theo đến hết đám cưới. Từ đó người ta chúc nhau một năm đủ đầy và hòa thuận.'],
+ e:['On New Year’s Eve the whole mouse village buzzed like a festival. The groom carried a rooster as a gift, the bride held a bright red lucky envelope, and everyone walked to the sound of the zither.','Near the village gate the procession met a cat sitting across the road. Nobody dared breathe. The old mouse set the gift down and bowed politely.','The cat looked at the gift, then at the trembling smiles. “It is a new year,” said the cat. “Everyone deserves a reunion.” The cat stepped aside and even followed the wedding to the end. Ever since, people wish each other a year of plenty and harmony.'],
+ pr:[['Postcard','Tranh Đám cưới chuột, lời chúc song ngữ ở mặt sau','Mice’s Wedding print, bilingual wishes on the back'],['Bookmark','Hoa đào, hoa mai cách điệu · New Beginnings','Stylised peach and apricot blossom · New Beginnings'],['Sticker','Bao lì xì, bánh chưng mini, chữ Lộc, An, Vui','Lucky envelopes, mini bánh chưng, the words Lộc, An, Vui'],['Hộp quà','Hộp đỏ son kèm thiệp chúc mini','Vermilion box with a mini greeting card']]},
+he:{n:['Mùa Hè & Du lịch','Summer & Travel'],t:['Hành trang miền gió','Travelling Light, Wind at Your Back'],p:['Mục đồng thổi sáo','The Buffalo Boy’s Flute'],ins:['Sáo trúc','Bamboo flute'],
+ sub:['Cao điểm du lịch, quà nhỏ mang đi xa','Peak travel season, a small gift to carry'],type:'flute',B:.9,
+ sc:'A4:1 C5:1 D5:2 R:.5 C5:.5 D5:.5 F5:1.5 D5:1 C5:3 R:.5 D5:1 C5:1 A4:2 G4:1 A4:5',
+ st:['Tiếng sáo gọi gió','The Flute That Called the Wind'],
+ v:['Mùa hè ở làng, nắng đổ vàng trên con đê sông Hồng. Cu Tí dắt trâu ra bãi từ sớm, không khí đứng im như tờ giấy dó. Tí đặt ống sáo lên môi, và một cơn gió mát chạy tới, lật những tàng lá sen, nâng cánh diều của lũ trẻ lên cao.','Một vị khách đi ngang, mỏi chân vì đường xa, dừng lại nghe hết bài. Trước khi đi, ông hỏi: “Cháu cho bác xin tiếng sáo này mang theo được không?” Tí cười: “Gió đi đâu, tiếng sáo theo đó ạ.”','Từ ngày ấy, chú bé thổi sáo trên lưng trâu theo người ta đi trong hành trang, nhắc rằng đi xa đến mấy vẫn có một bãi đê, một ngọn gió và một khúc sáo đang đợi mình quay về.'],
+ e:['Summer in the village: sunlight spilled gold along the Red River dike. Little Tí led his buffalo out at dawn, and the air hung as still as a sheet of dó paper. Tí raised the flute to his lips, and a cool breeze came running, turning the lotus leaves and lifting the children’s kites.','A traveller passing by, tired from the long road, stopped and listened to the very end. Before leaving he asked, “May I take this song with me?” Tí smiled. “Wherever the wind goes, the flute will follow.”','Ever since, the boy on the buffalo’s back travels in your luggage and reminds you that however far you roam, a river dike, a breeze and a flute song are waiting for your return.'],
+ pr:[['Postcard','Mục đồng thổi sáo, chừa chỗ viết gửi người thân','The Buffalo Boy’s Flute, with space to write home'],['Bookmark','Cánh diều, sóng nước, lá sen; cán mờ chống thấm nhẹ','Kites, ripples, lotus leaves; matte and water-resistant'],['Sticker','Nón lá, xích lô, cà phê sữa đá, quạt giấy','Conical hat, cyclo, iced milk coffee, paper fan'],['Hộp quà','Hộp kraft xanh ngọc nhạt, “A little piece of Vietnam on the road”','Pale-jade kraft box, “A little piece of Vietnam on the road”']]},
+thu:{n:['Mùa Thu & Trung Thu','Autumn & Mid-Autumn'],t:['Trăng sáng & Dấu ấn mùa thu','Bright Moon, Autumn Memories'],p:['Cá chép lồng đèn','The Carp Lantern'],ins:['Đàn nguyệt','Đàn nguyệt (moon lute)'],
+ sub:['Trung Thu và mùa tựu trường','Mid-Autumn Festival and back-to-school'],type:'pluck2',B:.95,
+ sc:'A4:2 C5:1 D5:1 F5:2 D5:1 C5:1 A4:2 G4:2 A4:1 C5:1 D5:2 F5:1 D5:1 C5:3',
+ st:['Ánh trăng gửi anh','Moonlight for My Brother'],
+ v:['Đêm rằm tháng Tám, bé Na xách chiếc đèn cá chép ra đầu ngõ. Ngày mai anh trai Na lên thành phố nhập học, và đây là đêm trăng cuối cùng cả nhà ngồi cùng nhau.','Trăng lên tròn vành vạnh, rọi vào chiếc đèn, và con cá chép giấy như bơi trong ánh vàng. “Anh mang đèn đi nhé”, Na nói. Anh cười, chỉ lên trời: “Trăng ở đâu cũng là trăng của nhà mình.”','Đêm ấy, trong phòng trọ xa, người anh mở cửa sổ. Trăng vẫn tròn như ở ngõ nhỏ. Từ đó mỗi mùa thu, ai xa nhà cũng nhìn trăng và nhớ một ngọn đèn cá chép.'],
+ e:['On the night of the full moon, little Na carried her carp lantern to the end of the lane. Tomorrow her brother would leave for university in the city, and this was their last moonlit evening together.','The moon rose round and bright, shining through the lantern until the paper carp seemed to swim in golden light. “Take it with you,” said Na. Her brother smiled and pointed at the sky. “Wherever I go, it is the same moon as at home.”','That night, in a rented room far away, he opened the window. The moon was as round as it had been in the lane. Since then, every autumn, anyone far from home looks up and remembers a carp lantern.'],
+ pr:[['Postcard','Trăng rằm, đèn lồng, cá chép; vàng ánh trăng, nâu trầm, xanh rêu','Full moon, lanterns, carp; moon-gold, umber, moss green'],['Bookmark','Lồng đèn giấy hoặc hoa cúc, có tua rua nhỏ','Paper lantern or chrysanthemum with a small tassel'],['Sticker','Đèn ông sao, bánh trung thu, mặt trăng, sách mở','Star lantern, mooncake, moon, open book'],['Hộp quà','Hộp xanh đêm hoặc vàng ấm trang nhã','Elegant midnight-blue or warm-gold box']]},
+dong:{n:['Mùa Đông & Cuối năm','Winter & Year-end'],t:['Ấm áp & Gửi trao','Warmth & Giving'],p:['Đàn gà','The Hen and Her Chicks'],ins:['Đàn bầu','Đàn bầu (monochord)'],
+ sub:['Tháng 11–12, Giáng sinh và quà cuối năm','November–December, Christmas and year-end gifts'],type:'bau',B:1,
+ sc:'D5:2 A4:2 C5:2 D5:2 F5:3 D5:1 C5:2 A4:2 G4:4',
+ st:['Chiếc cánh của mẹ gà','The Mother Hen’s Wing'],
+ v:['Cơn gió lạnh đầu đông tràn qua sân. Gà mẹ gọi đàn con, dang đôi cánh và cả đàn chui vào, ấm như một lò than nhỏ.','Chợt có tiếng chiêm chiếp ngoài hàng rào: một chú gà con của nhà khác bị lạc, run rẩy. Gà mẹ không hỏi gì, chỉ nhích sang một chút, nhường một khoảng ấm.','Đêm ấy, sân nhà chật hơn nhưng ấm hơn. Người ta bảo hơi ấm là thứ càng chia càng nhiều. Vì vậy cuối năm, mỗi món quà nhỏ gửi đi đều mang theo một chút ấm áp như thế.'],
+ e:['The first cold wind of winter swept across the yard. The mother hen called her chicks and spread her wings, and the whole brood tucked in, as warm as a little brazier.','Then came a faint peeping at the fence: a stray chick from another home, shivering. The mother hen asked no questions. She simply shifted a little to make room.','That night the yard was more crowded and also warmer. People say warmth is the one thing that grows when shared. So at year’s end, every small gift sent carries a little of that warmth.'],
+ pr:[['Postcard','Đàn gà hoặc Lợn đàn; đỏ gạch, kem, đen trầm','Hen and chicks or Pig family; brick red, cream, charcoal'],['Bookmark','Mây cuộn như khung cửa sổ ấm, trích dẫn về sẻ chia','Curling clouds like a warm window, with a quote on sharing'],['Sticker','Hộp quà, ngọn nến, gà con, hoa nhỏ','Gift box, candle, little chick, small flower'],['Hộp quà','Hộp quà hoàn chỉnh, ghi tên người nhận trên thẻ tag','Ready-to-give box with a name tag']]}
+};
+var KEYS=['xuan','he','thu','dong'],main=document.getElementById('main'),nav=document.getElementById('nav'),body=document.body;
+
+/* ---------- audio ---------- */
+var FQ={G4:392,A4:440,C5:523.25,D5:587.33,F5:698.46,G5:783.99,A5:880,C6:1046.5,R:0},ctx=null,raf=0,tm=0,cur=null;
+function parse(s){return s.split(' ').map(function(x){var p=x.split(':');return[FQ[p[0]],parseFloat(p[1])]})}
+function impulse(c){var n=c.sampleRate*1.6,b=c.createBuffer(2,n,c.sampleRate);for(var h=0;h<2;h++){var d=b.getChannelData(h);for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3)}return b}
+function note(type,f,t,d,m,bp){
+ var o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(m);
+ if(type==='flute'){
+  var o2=ctx.createOscillator(),g2=ctx.createGain(),bg=ctx.createGain(),l=ctx.createOscillator(),lg=ctx.createGain();
+  o.frequency.setValueAtTime(f*.985,t);o.frequency.exponentialRampToValueAtTime(f,t+.09);o2.frequency.value=f*2;g2.gain.value=.12;
+  l.frequency.value=5.2;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(f*.006,t+d*.7);l.connect(lg);lg.connect(o.frequency);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.28,t+.18);g.gain.setTargetAtTime(.22,t+.2,.2);g.gain.setTargetAtTime(0,t+d*.92,.05);
+  bg.gain.setValueAtTime(0,t);bg.gain.linearRampToValueAtTime(.022,t+.08);bg.gain.setTargetAtTime(.005,t+.2,.15);bg.gain.setTargetAtTime(0,t+d*.92,.05);
+  o2.connect(g2);g2.connect(g);bp.connect(bg);bg.connect(m);
+  [o,o2,l].forEach(function(x){x.start(t);x.stop(t+d+.4)});
+ }else if(type==='bau'){
+  var l2=ctx.createOscillator(),lg2=ctx.createGain();
+  o.frequency.setValueAtTime(f*.93,t);o.frequency.exponentialRampToValueAtTime(f,t+.35);
+  l2.frequency.value=4.6;lg2.gain.setValueAtTime(0,t);lg2.gain.linearRampToValueAtTime(f*.012,t+d*.8);l2.connect(lg2);lg2.connect(o.frequency);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.26,t+.12);g.gain.setTargetAtTime(.2,t+.2,.4);g.gain.setTargetAtTime(0,t+d*.9,.15);
+  o.start(t);l2.start(t);o.stop(t+d+.8);l2.stop(t+d+.8);
+ }else{
+  var soft=type==='pluck2';o.type='triangle';o.frequency.value=f;
+  var o3=ctx.createOscillator(),g3=ctx.createGain();o3.frequency.value=f*(soft?3:2);g3.gain.value=soft?.05:.15;o3.connect(g3);g3.connect(g);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(soft?.3:.32,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+Math.min(2.2,d*1.8+.4));
+  o.start(t);o3.start(t);o.stop(t+2.4);o3.stop(t+2.4);
+ }
+}
+function stop(){cancelAnimationFrame(raf);clearTimeout(tm);if(ctx){try{ctx.close()}catch(e){}ctx=null}
+ var p=document.getElementById('play');if(p){p.setAttribute('aria-pressed','false');p.firstChild.firstChild.setAttribute('d','M7 4v16l13-8z');document.getElementById('prog').style.width='0'}}
+function start(k){
+ var S=D[k],AC=window.AudioContext||window.webkitAudioContext;ctx=new AC();
+ var m=ctx.createGain(),dr=ctx.createGain(),we=ctx.createGain(),cv=ctx.createConvolver();dr.gain.value=.7;we.gain.value=.5;cv.buffer=impulse(ctx);
+ m.connect(dr);m.connect(cv);cv.connect(we);dr.connect(ctx.destination);we.connect(ctx.destination);
+ var nb=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),nd=nb.getChannelData(0);for(var i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+ var ns=ctx.createBufferSource();ns.buffer=nb;ns.loop=true;var bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=3200;bp.Q.value=.8;ns.connect(bp);ns.start();
+ var sc=parse(S.sc),B=S.B,t=ctx.currentTime+.25,t0=t;
+ sc.forEach(function(n){var d=n[1]*B;if(n[0])note(S.type,n[0],t,d,m,bp);t+=d});
+ var total=t-t0+.5;
+ if(S.type==='flute'){var PL=[196,293.66,220,293.66,196,261.63,220,293.66,196,293.66,261.63];
+  for(var q=0,pt=t0;pt<t0+total-1;q++,pt+=B*2){var po=ctx.createOscillator(),pg=ctx.createGain();po.type='triangle';po.frequency.value=PL[q%PL.length];pg.gain.setValueAtTime(0,pt);pg.gain.linearRampToValueAtTime(.1,pt+.01);pg.gain.exponentialRampToValueAtTime(.001,pt+1.6);po.connect(pg);pg.connect(m);po.start(pt);po.stop(pt+1.7)}}
+ var p=document.getElementById('play');p.setAttribute('aria-pressed','true');p.firstChild.firstChild.setAttribute('d','M6 5h4v14H6zM14 5h4v14h-4z');
+ (function tick(){if(!ctx)return;var r=Math.min(1,(ctx.currentTime-t0)/total);document.getElementById('prog').style.width=(r*100)+'%';if(r<1)raf=requestAnimationFrame(tick)})();
+ tm=setTimeout(stop,(total+1)*1000);
+}
+
+/* ---------- pages ---------- */
+function home(){
+ var cards=KEYS.map(function(k){var s=D[k];return '<a class="s" href="#'+k+'" data-s="'+k+'">'+svg(k,s.p[0])+'<div><b>'+T(s.n[0],s.n[1])+'</b><small>'+T(s.t[0],s.t[1])+'</small></div></a>'}).join('');
+ return '<h1>'+T('Quà lưu niệm biết kể chuyện','Souvenirs that tell stories')+'</h1><p class="lead">'+T('FolkStory biến tranh dân gian Đông Hồ thành bộ quà lưu niệm gồm Postcard, Bookmark, Sticker và Hộp quà. Quét mã QR sau mỗi bưu thiếp để nghe giai điệu nhạc cụ dân tộc và câu chuyện của bức tranh.','FolkStory turns Đông Hồ folk prints into a gift set of postcard, bookmark, stickers and box. Scan the QR code on each postcard to hear a folk-instrument melody and the story behind the painting.')+'</p>'+
+ '<h2>'+T('Bốn bộ sưu tập theo mùa','Four seasonal collections')+'</h2><div class="grid">'+cards+'</div>'+
+ '<h2>'+T('Điều làm FolkStory khác biệt','What makes FolkStory different')+'</h2><div class="pts"><p>'+T('<b>Nghe được:</b> mã QR mở giai điệu nhạc cụ dân tộc và truyện kể, không cần cài ứng dụng.','<b>Audible:</b> a QR code opens a folk melody and story, no app needed.')+'</p><p>'+T('<b>Gieo được:</b> thẻ in trên giấy gieo hạt, chôn xuống đất sẽ nảy mầm thành cây.','<b>Plantable:</b> cards on seed paper that sprout when buried in soil.')+'</p><p>'+T('<b>Đặt trước theo đợt:</b> mỗi mùa một bộ giới hạn, in theo nhu cầu thật để không tồn kho.','<b>Pre-order in batches:</b> one limited set per season, printed to real demand.')+'</p></div>'
+}
+function season(k){
+ var s=D[k],i=KEYS.indexOf(k),pv=D[KEYS[(i+3)%4]],nx=D[KEYS[(i+1)%4]];
+ var pr=s.pr.map(function(x){return '<li><b>'+x[0]+':</b> '+T(x[1],x[2])+'</li>'}).join('');
+ return '<div class="art">'+svg(k,s.p[0])+'<div class="in"><h1>'+T(s.t[0],s.t[1])+'</h1><p class="theme">'+T(s.n[0]+' · Tranh “'+s.p[0]+'”',s.n[1]+' · Print “'+s.p[1]+'”')+'</p>'+
+ '<div class="player"><button id="play" aria-pressed="false" aria-label="Nghe / Play"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></button><div class="pl"><b>'+T('Nghe giai điệu '+s.ins[0].toLowerCase(),'Listen to the '+s.ins[1])+'</b><small>'+T('Giai điệu ngũ cung · khoảng 20 giây','Pentatonic melody · about 20 seconds')+'</small><div class="pb"><i id="prog"></i></div></div></div>'+
+ '<div class="story"><h2>'+T(s.st[0],s.st[1])+'</h2><div class="vi">'+s.v.map(function(p){return '<p>'+p+'</p>'}).join('')+'</div><div class="en">'+s.e.map(function(p){return '<p>'+p+'</p>'}).join('')+'</div><button class="btn" id="read">'+T('Nghe đọc truyện (tiếng Anh)','Read the story aloud')+'</button></div>'+
+ '<h2>'+T('Bộ sản phẩm của mùa','This season’s set')+'</h2><ul class="pr">'+pr+'</ul></div></div>'+
+ '<div class="pn"><a href="#'+KEYS[(i+3)%4]+'">← '+T(pv.n[0],pv.n[1])+'</a><a href="#'+KEYS[(i+1)%4]+'">'+T(nx.n[0],nx.n[1])+' →</a></div>'
+}
+function route(){
+ stop();if(window.speechSynthesis)speechSynthesis.cancel();
+ var k=location.hash.slice(1);if(KEYS.indexOf(k)<0)k='';
+ body.dataset.s=k;main.innerHTML=k?season(k):home();
+ nav.innerHTML='<a href="#"'+(k?'':' aria-current="page"')+'>'+T('Trang chủ','Home')+'</a>'+KEYS.map(function(x){return '<a href="#'+x+'"'+(x===k?' aria-current="page"':'')+'>'+T(D[x].n[0].split(' & ')[0],D[x].n[1].split(' & ')[0])+'</a>'}).join('');
+ document.title='FolkStory'+(k?' · '+D[k].n[0]:'');window.scrollTo(0,0);
+ if(k){document.getElementById('play').onclick=function(){ctx?stop():start(k)};
+  document.getElementById('read').onclick=function(){var s=window.speechSynthesis;if(!s)return;if(s.speaking){s.cancel();return}var u=new SpeechSynthesisUtterance(D[k].e.join(' '));u.lang='en-GB';u.rate=.92;s.speak(u)}}
+}
+document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){body.dataset.lang=b.dataset.l;document.documentElement.lang=b.dataset.l;document.querySelectorAll('.lang button').forEach(function(x){x.setAttribute('aria-pressed',x===b)})}});
+window.addEventListener('hashchange',route);route();
+})();
+</script>
+</body>
+</html>
