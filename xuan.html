@@ -105,6 +105,7 @@ if(!btn)return;
 if(!s||!window.SpeechSynthesisUtterance){btn.style.display='none';return}
 var vi=btn.querySelector('.vi'),en=btn.querySelector('.en'),lab=[vi.textContent,en.textContent];
 var NAMES={'Tết':'Tet','Tí':'Tee','Hồng':'Hong','Na':'Nah','Minh':'Ming','Vũ Môn':'Voo Moan'};
+var VIT={'Na':'na'};
 var enV=null,viV=null,run=0;
 function rank(v){var r=0;if(/^en[-_]GB/i.test(v.lang))r+=4;if(/natural|neural|online|premium|enhanced/i.test(v.name))r+=3;if(/google uk|daniel|serena|kate|libby|sonia|arthur|linh|an\b/i.test(v.name))r+=2;return r}
 function best(re){var vs=s.getVoices().filter(function(v){return re.test(v.lang)});vs.sort(function(a,b){return rank(b)-rank(a)});return vs[0]||null}
@@ -124,7 +125,7 @@ btn.onclick=function(){
  var id=++run;
  list.forEach(function(x,i){
   var isName=x[1],u;
-  if(isName&&viV){u=new SpeechSynthesisUtterance(x[0]);u.lang='vi-VN';u.voice=viV;u.rate=.85}
+  if(isName&&viV){u=new SpeechSynthesisUtterance(VIT[x[0]]||x[0]);u.lang='vi-VN';u.voice=viV;u.rate=.85}
   else{u=new SpeechSynthesisUtterance(isName?NAMES[x[0]]:x[0].trim());u.lang='en-GB';u.rate=.9;if(enV)u.voice=enV}
   u.pitch=1;
   if(i===list.length-1){u.onend=u.onerror=function(){if(id===run)ui(false)}}
