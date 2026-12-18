@@ -104,7 +104,7 @@ var btn=document.getElementById('read'),s=window.speechSynthesis;
 if(!btn)return;
 if(!s||!window.SpeechSynthesisUtterance){btn.style.display='none';return}
 var vi=btn.querySelector('.vi'),en=btn.querySelector('.en'),lab=[vi.textContent,en.textContent];
-var NAMES={'Tết':'Tet','Tí':'Tee','Hồng':'Hong','Na':'Nah','Minh':'Ming'};
+var NAMES={'Tết':'Tet','Tí':'Tee','Hồng':'Hong','Na':'Nah','Minh':'Ming','Vũ Môn':'Voo Moan'};
 var enV=null,viV=null,run=0;
 function rank(v){var r=0;if(/^en[-_]GB/i.test(v.lang))r+=4;if(/natural|neural|online|premium|enhanced/i.test(v.name))r+=3;if(/google uk|daniel|serena|kate|libby|sonia|arthur|linh|an\b/i.test(v.name))r+=2;return r}
 function best(re){var vs=s.getVoices().filter(function(v){return re.test(v.lang)});vs.sort(function(a,b){return rank(b)-rank(a)});return vs[0]||null}
@@ -112,7 +112,7 @@ function pick(){enV=best(/^en([-_]|$)/i);viV=best(/^vi([-_]|$)/i)}
 pick();if(s.addEventListener)s.addEventListener('voiceschanged',pick);
 function ui(on){btn.setAttribute('aria-pressed',on?'true':'false');vi.textContent=on?'Dừng đọc':lab[0];en.textContent=on?'Stop':lab[1]}
 function stopAll(){run++;s.cancel();ui(false)}
-function seg(t){var out=[],last=0,re=/[A-Za-zÀ-ỹ]+/g,m,x;
+function seg(t){var out=[],last=0,re=/Vũ Môn|[A-Za-zÀ-ỹ]+/g,m,x;
  function add(str){if(/[A-Za-z]/.test(str))out.push([str,0])}
  while((m=re.exec(t))){if(NAMES.hasOwnProperty(m[0])){add(t.slice(last,m.index));out.push([m[0],1]);last=m.index+m[0].length}}
  add(t.slice(last));return out}
