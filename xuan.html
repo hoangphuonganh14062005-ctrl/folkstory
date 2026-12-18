@@ -104,23 +104,30 @@ var btn=document.getElementById('read'),s=window.speechSynthesis;
 if(!btn)return;
 if(!s||!window.SpeechSynthesisUtterance){btn.style.display='none';return}
 var vi=btn.querySelector('.vi'),en=btn.querySelector('.en'),lab=[vi.textContent,en.textContent];
-var PR=[[/Đông Hồ/g,'Dong Ho'],[/Tết/g,'Tet'],[/Tí/g,'Tee'],[/Minh/g,'Ming'],[/dó(?= paper)/g,'zoh'],[/Vũ Môn/g,'Voo Moan']];
-var voice=null,run=0;
-function rank(v){var r=0;if(/^en[-_]GB/i.test(v.lang))r+=4;if(/natural|neural|online|premium|enhanced/i.test(v.name))r+=3;if(/google uk|daniel|serena|kate|libby|sonia|arthur/i.test(v.name))r+=2;return r}
-function pick(){var vs=s.getVoices().filter(function(v){return /^en([-_]|$)/i.test(v.lang)});vs.sort(function(a,b){return rank(b)-rank(a)});voice=vs[0]||null}
+var NAMES={'Tết':'Tet','Tí':'Tee','Hồng':'Hong','Na':'Nah','Minh':'Ming'};
+var enV=null,viV=null,run=0;
+function rank(v){var r=0;if(/^en[-_]GB/i.test(v.lang))r+=4;if(/natural|neural|online|premium|enhanced/i.test(v.name))r+=3;if(/google uk|daniel|serena|kate|libby|sonia|arthur|linh|an\b/i.test(v.name))r+=2;return r}
+function best(re){var vs=s.getVoices().filter(function(v){return re.test(v.lang)});vs.sort(function(a,b){return rank(b)-rank(a)});return vs[0]||null}
+function pick(){enV=best(/^en([-_]|$)/i);viV=best(/^vi([-_]|$)/i)}
 pick();if(s.addEventListener)s.addEventListener('voiceschanged',pick);
 function ui(on){btn.setAttribute('aria-pressed',on?'true':'false');vi.textContent=on?'Dừng đọc':lab[0];en.textContent=on?'Stop':lab[1]}
 function stopAll(){run++;s.cancel();ui(false)}
+function seg(t){var out=[],last=0,re=/[A-Za-zÀ-ỹ]+/g,m,x;
+ function add(str){if(/[A-Za-z]/.test(str))out.push([str,0])}
+ while((m=re.exec(t))){if(NAMES.hasOwnProperty(m[0])){add(t.slice(last,m.index));out.push([m[0],1]);last=m.index+m[0].length}}
+ add(t.slice(last));return out}
 btn.onclick=function(){
  if(s.speaking||s.pending||btn.getAttribute('aria-pressed')==='true'){stopAll();return}
  pick();
- var txt=PR.reduce(function(t,p){return t.replace(p[0],p[1])},CFG.en);
- var parts=txt.match(/[^.!?]+[.!?]+[”"’']*\s*|[^.!?]+$/g)||[txt];
+ var parts=CFG.en.match(/[^.!?]+[.!?]+[”"’']*\s*|[^.!?]+$/g)||[CFG.en],list=[];
+ parts.forEach(function(p){seg(p.trim()).forEach(function(x){list.push(x)})});
  var id=++run;
- parts.forEach(function(p,i){
-  var u=new SpeechSynthesisUtterance(p.trim());
-  u.lang='en-GB';u.rate=.9;u.pitch=1;if(voice)u.voice=voice;
-  if(i===parts.length-1){u.onend=u.onerror=function(){if(id===run)ui(false)}}
+ list.forEach(function(x,i){
+  var isName=x[1],u;
+  if(isName&&viV){u=new SpeechSynthesisUtterance(x[0]);u.lang='vi-VN';u.voice=viV;u.rate=.85}
+  else{u=new SpeechSynthesisUtterance(isName?NAMES[x[0]]:x[0].trim());u.lang='en-GB';u.rate=.9;if(enV)u.voice=enV}
+  u.pitch=1;
+  if(i===list.length-1){u.onend=u.onerror=function(){if(id===run)ui(false)}}
   s.speak(u)});
  ui(true)};
 window.addEventListener('pagehide',function(){s.cancel()});
