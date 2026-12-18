@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>FolkStory · Mùa Xuân & Tết</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Noto+Serif:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3eedc;--card:#fbf8ec;--ink:#23211f;--mute:#5d574c;--line:#d9d0b4;--gold:#e3b23c;--on:#fff;--acc:#c23b2a}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14201e;--card:#1c2b28;--ink:#f1ead4;--mute:#b4ae9a;--line:#34463f;--on:#14201e}}
+body[data-s="xuan"]{--acc:#c23b2a}body[data-s="he"]{--acc:#2a7f70}body[data-s="thu"]{--acc:#8a5a1c}body[data-s="dong"]{--acc:#8c2f28}
+@media (prefers-color-scheme:dark){body{--acc:#ee7a67}body[data-s="xuan"]{--acc:#ee7a67}body[data-s="he"]{--acc:#7cc7b6}body[data-s="thu"]{--acc:#e8bf56}body[data-s="dong"]{--acc:#e58f7e}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 "Be Vietnam Pro",system-ui,sans-serif}
+a{color:inherit}
+header{border-bottom:2px solid var(--ink);background:var(--card)}
+.bar{max-width:760px;margin:0 auto;padding:12px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.logo{font:700 22px "Noto Serif",Georgia,serif;color:var(--acc);text-decoration:none}
+.lang{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
+.lang button{font:600 13px "Be Vietnam Pro",sans-serif;border:0;background:none;color:var(--ink);padding:4px 13px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+main{max-width:760px;margin:0 auto;padding:24px 18px 40px}
+h1,h2{font-family:"Noto Serif",Georgia,serif;line-height:1.2}
+h1{font-size:clamp(30px,7vw,44px);margin:0 0 8px;color:var(--acc)}
+h2{font-size:23px;margin:30px 0 12px}
+.lead{max-width:60ch;color:var(--mute);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.s{display:block;text-decoration:none;border:2px solid var(--ink);border-radius:6px;background:var(--card);overflow:hidden}
+.s:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.s svg{display:block;width:100%;height:auto}
+.s div{padding:10px 14px 14px}.s b{display:block;font:700 18px "Noto Serif",serif}.s small{color:var(--mute);font-size:14px}
+.art{border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:var(--card)}
+.art-img{display:block;width:100%;height:auto}
+.in{padding:8px 22px 24px}
+.theme{margin:0;color:var(--mute)}
+.player{margin:18px 0;display:flex;align-items:center;gap:16px}
+#play{flex:none;width:74px;height:74px;border-radius:50%;border:2px solid var(--ink);background:var(--acc);cursor:pointer;display:grid;place-items:center;box-shadow:4px 4px 0 var(--ink)}
+#play:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+#play svg{width:30px;height:30px;fill:var(--on)}
+.pl{flex:1;min-width:0}.pl b{display:block;font-weight:600}.pl small{color:var(--mute);font-size:14px}
+.pb{height:6px;background:var(--line);border-radius:3px;margin-top:9px;overflow:hidden}.pb i{display:block;height:100%;width:0;background:var(--acc)}
+.story p{max-width:62ch;margin:0 0 14px}
+.story .t p:first-child::first-letter{font:700 2.3em/.9 "Noto Serif",serif;color:var(--acc);float:left;padding:4px 8px 0 0}
+.btn{font:600 14px "Be Vietnam Pro",sans-serif;background:none;color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:7px 16px;cursor:pointer}
+.note{margin:22px 0 0;padding:12px 16px;border-left:5px solid var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent);font-size:15px;color:var(--mute)}
+.note p{margin:0 0 8px}.note p:last-child{margin:0}
+ul.pr{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+ul.pr li{padding:10px 14px;border:1.5px solid var(--line);border-radius:6px;font-size:15.5px}
+ul.pr b{color:var(--acc)}
+footer{max-width:760px;margin:0 auto;padding:0 18px 40px;text-align:center;color:var(--mute);font-size:14px}
+footer em{display:block;font:italic 400 17px "Noto Serif",serif;color:var(--ink)}
+[data-lang="vi"] .en,[data-lang="en"] .vi{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body data-lang="vi" data-s="xuan">
+<header><div class="bar"><span class="logo">FolkStory</span><div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button data-l="vi" aria-pressed="true">VI</button><button data-l="en" aria-pressed="false">EN</button></div></div></header>
+<main><article class="art"><svg class="art-img" viewBox="0 0 400 230" role="img" aria-label="Đám cưới chuột"><defs><g id="m" stroke="#23211f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M2 20q-12 2-10-10" fill="none"/><ellipse cx="15" cy="19" rx="13" ry="8" fill="#8d8579"/><path d="M9 26v4M21 26v4" fill="none"/><circle cx="29" cy="15" r="7" fill="#8d8579"/><circle cx="25" cy="9" r="3.6" fill="#e3a8a0"/><circle cx="36" cy="16" r="1.8" fill="#c23b2a" stroke="none"/><circle cx="31" cy="13" r="1.2" fill="#23211f" stroke="none"/></g></defs><rect width="400" height="230" fill="#f6e2bd"/><g fill="#fff" opacity=".85"><circle cx="40" cy="30" r="1.6"/><circle cx="120" cy="50" r="1.4"/><circle cx="210" cy="26" r="1.6"/><circle cx="300" cy="40" r="1.4"/><circle cx="370" cy="90" r="1.6"/><circle cx="60" cy="120" r="1.4"/></g><path d="M8 178h384v44H8z" fill="#e8c88f" stroke="#23211f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(22 139) scale(1.3)"><use href="#m"/></g><path d="M62 100v76" fill="none" stroke="#23211f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M62 102h34l-8 11 8 11H62z" fill="#c23b2a" stroke="#23211f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M96 146h126" fill="none" stroke="#6a4a2a" stroke-width="5" stroke-linecap="round"/><g transform="translate(92 139) scale(1.3)"><use href="#m"/></g><g transform="translate(184 139) scale(1.3)"><use href="#m"/></g><path d="M112 100l41-22 41 22z" fill="#e3b23c" stroke="#23211f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="118" y="100" width="70" height="46" fill="#c23b2a" stroke="#23211f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="130" y="108" width="46" height="28" fill="#fbf8ec" stroke="#23211f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="153" cy="123" r="9" fill="#e8c08a" stroke="#23211f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M145 116q8-9 16 0" fill="#23211f" stroke="#23211f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="149" cy="125" r="1.7" fill="#c23b2a" stroke="none"/><circle cx="158" cy="125" r="1.7" fill="#c23b2a" stroke="none"/><path d="M122 102v14M184 102v14" fill="none" stroke="#e3b23c" stroke-width="3"/><g transform="translate(236 139) scale(1.3)"><use href="#m"/></g><rect x="252" y="118" width="18" height="16" fill="#e3b23c" stroke="#23211f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M261 118v16M252 126h18" fill="none" stroke="#23211f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M376 166q18-6 8-44" fill="none" stroke="#23211f" stroke-width="8" stroke-linecap="round"/><path d="M376 166q18-6 8-44" fill="none" stroke="#e3b23c" stroke-width="4" stroke-linecap="round"/><ellipse cx="346" cy="152" rx="32" ry="26" fill="#e3b23c" stroke="#23211f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M332 130v14M346 128v16M360 130v14" fill="none" stroke="#23211f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="314" cy="120" r="19" fill="#e3b23c" stroke="#23211f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M298 108l2-20 14 12zM324 100l12-12 4 20z" fill="#e3b23c" stroke="#23211f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M305 118h6M319 118h6" fill="none" stroke="#23211f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M314 124v4" fill="none" stroke="#23211f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M296 126l-12-3M296 130l-12 4" fill="none" stroke-width="1.6" stroke="#23211f"/><rect x="8" y="8" width="384" height="214" fill="none" stroke="#23211f" stroke-width="3"/></svg><div class="in"><h1><span class="vi">Cát tường & Khởi sinh</span><span class="en">Fortune & New Beginnings</span></h1><p class="theme"><span class="vi">Mùa Xuân & Tết · Tranh “Đám cưới chuột”</span><span class="en">Spring & Tết · Print “The Mice’s Wedding”</span></p><div class="player"><button id="play" aria-pressed="false" aria-label="Nghe / Play"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></button><div class="pl"><b><span class="vi">Nghe giai điệu đàn tranh</span><span class="en">Listen to the đàn tranh (zither)</span></b><small><span class="vi">Giai điệu ngũ cung · khoảng 20 giây</span><span class="en">Pentatonic melody · about 20 seconds</span></small><div class="pb"><i id="prog"></i></div></div></div><div class="story"><h2><span class="vi">Đám rước qua cổng làng</span><span class="en">The Procession at the Village Gate</span></h2><div class="vi t"><p>Trước ngày cưới, xóm chuột rộn ràng như mở hội. Nhà trai khiêng kiệu, nhà gái giữ lễ, ai cũng mặc áo mới, cờ hoa rực rỡ.</p><p>Đến đoạn đường cuối, đoàn rước gặp chú mèo nằm chắn lối. Cả đoàn im thin thít. Chú chuột già bước lên, cúi chào và dâng gói lễ vật, mong được đi qua yên ổn.</p><p>Mèo nhìn gói lễ vật, rồi nhìn những gương mặt hồi hộp. Hôm ấy mèo đã no, chỉ ngáp dài rồi tránh sang một bên. Đoàn rước thở phào, tiếng đàn lại vang lên, và đôi trẻ bước vào năm mới với lời chúc sum vầy, đủ đầy.</p></div><div class="en t"><p>Before the wedding day the mouse village buzzed like a festival. The groom’s family carried the palanquin, the bride’s family kept the offerings, and everyone wore new clothes under bright flags and flowers.</p><p>On the last stretch of road the procession met a cat lying across the path. Nobody dared make a sound. The old mouse stepped forward, bowed, and presented a parcel of gifts, hoping for safe passage.</p><p>The cat looked at the parcel, then at the anxious faces. That day the cat was well fed, so it only yawned and stepped aside. The procession breathed again, the music started up, and the young couple entered the new year with wishes of togetherness and plenty.</p></div><button class="btn" id="read" type="button"><span class="vi">Nghe đọc truyện (tiếng Anh)</span><span class="en">Read the story aloud</span></button></div><div class="note"><p><b><span class="vi">Về bức tranh</span><span class="en">About the print</span>:</b> <span class="vi">Tranh Đông Hồ (làng Đông Hồ, Thuận Thành, Bắc Ninh) được in bằng ván khắc gỗ. “Đám cưới chuột” thường được giải thích là lời chúc con cháu đông đúc, no đủ, đồng thời là nét hóm hỉnh nói về chuyện phải lo lễ vật để được yên thân.</span><span class="en">Đông Hồ prints (from Đông Hồ village, Thuận Thành, Bắc Ninh) are made from carved woodblocks. “The Mice’s Wedding” is commonly read as a wish for many descendants and plenty, and as a witty remark about having to offer gifts to stay out of trouble.</span></p><p><span class="vi">Câu chuyện do nhóm FolkStory sáng tác, lấy cảm hứng từ bức tranh, không phải truyện dân gian nguyên bản. Hình minh họa do nhóm vẽ lại theo phong cách tranh dân gian, không phải bản in Đông Hồ gốc. Giai điệu do nhóm soạn theo âm giai ngũ cung, âm thanh được mô phỏng bằng máy tính, không phải bản thu nhạc cụ thật.</span><span class="en">The story was written by the FolkStory team, inspired by the print; it is not an original folk tale. The illustration is the team’s own drawing in a folk-print style, not an original Đông Hồ print. The melody is an original pentatonic composition, with instrument sounds simulated by computer rather than recorded.</span></p></div><h2><span class="vi">Bộ sản phẩm của mùa</span><span class="en">This season’s set</span></h2><ul class="pr"><li><b>Postcard:</b> <span class="vi">Tranh Đám cưới chuột, lời chúc song ngữ ở mặt sau</span><span class="en">Mice’s Wedding print, bilingual wishes on the back</span></li><li><b>Bookmark:</b> <span class="vi">Hoa đào, hoa mai cách điệu · New Beginnings</span><span class="en">Stylised peach and apricot blossom · New Beginnings</span></li><li><b>Sticker:</b> <span class="vi">Bao lì xì, bánh chưng mini, chữ Lộc, An, Vui</span><span class="en">Lucky envelopes, mini bánh chưng, the words Lộc, An, Vui</span></li><li><b>Hộp quà:</b> <span class="vi">Hộp đỏ son kèm thiệp chúc mini</span><span class="en">Vermilion box with a mini greeting card</span></li></ul></div></article></main><footer><em>A little piece of Vietnam on the road.</em><span class="vi">FolkStory · Dự án môn Đổi mới sáng tạo và khởi nghiệp</span><span class="en">FolkStory · Innovation and Entrepreneurship course project</span></footer><script>(function(){document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){document.body.dataset.lang=b.dataset.l;document.documentElement.lang=b.dataset.l;document.querySelectorAll('.lang button').forEach(function(x){x.setAttribute('aria-pressed',x===b)})}});
+var CFG={"sc": "G4:1 C5:1 D5:1 F5:1 G5:2 F5:1 D5:1 C5:2 D5:1 F5:1 G5:1 A5:1 C6:2 A5:1 G5:1 F5:2 D5:1 C5:1 D5:1 F5:1 G5:3", "B": 0.72, "type": "pluck", "en": "Before the wedding day the mouse village buzzed like a festival. The groom’s family carried the palanquin, the bride’s family kept the offerings, and everyone wore new clothes under bright flags and flowers. On the last stretch of road the procession met a cat lying across the path. Nobody dared make a sound. The old mouse stepped forward, bowed, and presented a parcel of gifts, hoping for safe passage. The cat looked at the parcel, then at the anxious faces. That day the cat was well fed, so it only yawned and stepped aside. The procession breathed again, the music started up, and the young couple entered the new year with wishes of togetherness and plenty."};
+var FQ={G4:392,A4:440,C5:523.25,D5:587.33,F5:698.46,G5:783.99,A5:880,C6:1046.5,R:0},ctx=null,raf=0,tm=0;
+var play=document.getElementById('play'),prog=document.getElementById('prog'),ico=play.querySelector('path');
+var SC=CFG.sc.split(' ').map(function(x){var p=x.split(':');return[FQ[p[0]],parseFloat(p[1])]});
+function impulse(c){var n=c.sampleRate*1.6,b=c.createBuffer(2,n,c.sampleRate);for(var h=0;h<2;h++){var d=b.getChannelData(h);for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3)}return b}
+function note(type,f,t,d,m,bp){
+ var o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(m);
+ if(type==='flute'){
+  var o2=ctx.createOscillator(),g2=ctx.createGain(),bg=ctx.createGain(),l=ctx.createOscillator(),lg=ctx.createGain();
+  o.frequency.setValueAtTime(f*.985,t);o.frequency.exponentialRampToValueAtTime(f,t+.09);o2.frequency.value=f*2;g2.gain.value=.12;
+  l.frequency.value=5.2;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(f*.006,t+d*.7);l.connect(lg);lg.connect(o.frequency);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.28,t+.18);g.gain.setTargetAtTime(.22,t+.2,.2);g.gain.setTargetAtTime(0,t+d*.92,.05);
+  bg.gain.setValueAtTime(0,t);bg.gain.linearRampToValueAtTime(.022,t+.08);bg.gain.setTargetAtTime(.005,t+.2,.15);bg.gain.setTargetAtTime(0,t+d*.92,.05);
+  o2.connect(g2);g2.connect(g);bp.connect(bg);bg.connect(m);
+  [o,o2,l].forEach(function(x){x.start(t);x.stop(t+d+.4)});
+ }else if(type==='bau'){
+  var l2=ctx.createOscillator(),lg2=ctx.createGain();
+  o.frequency.setValueAtTime(f*.93,t);o.frequency.exponentialRampToValueAtTime(f,t+.35);
+  l2.frequency.value=4.6;lg2.gain.setValueAtTime(0,t);lg2.gain.linearRampToValueAtTime(f*.012,t+d*.8);l2.connect(lg2);lg2.connect(o.frequency);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.26,t+.12);g.gain.setTargetAtTime(.2,t+.2,.4);g.gain.setTargetAtTime(0,t+d*.9,.15);
+  o.start(t);l2.start(t);o.stop(t+d+.8);l2.stop(t+d+.8);
+ }else{
+  var soft=type==='pluck2';o.type='triangle';o.frequency.value=f;
+  var o3=ctx.createOscillator(),g3=ctx.createGain();o3.frequency.value=f*(soft?3:2);g3.gain.value=soft?.05:.15;o3.connect(g3);g3.connect(g);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(soft?.3:.32,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+Math.min(2.2,d*1.8+.4));
+  o.start(t);o3.start(t);o.stop(t+2.4);o3.stop(t+2.4);
+ }
+}
+function stop(){cancelAnimationFrame(raf);clearTimeout(tm);if(ctx){try{ctx.close()}catch(e){}ctx=null}
+ play.setAttribute('aria-pressed','false');ico.setAttribute('d','M7 4v16l13-8z');prog.style.width='0'}
+function start(){
+ var AC=window.AudioContext||window.webkitAudioContext;ctx=new AC();
+ var m=ctx.createGain(),dr=ctx.createGain(),we=ctx.createGain(),cv=ctx.createConvolver();dr.gain.value=.7;we.gain.value=.5;cv.buffer=impulse(ctx);
+ m.connect(dr);m.connect(cv);cv.connect(we);dr.connect(ctx.destination);we.connect(ctx.destination);
+ var nb=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),nd=nb.getChannelData(0);for(var i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+ var ns=ctx.createBufferSource();ns.buffer=nb;ns.loop=true;var bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=3200;bp.Q.value=.8;ns.connect(bp);ns.start();
+ var B=CFG.B,t=ctx.currentTime+.25,t0=t;
+ SC.forEach(function(n){var d=n[1]*B;if(n[0])note(CFG.type,n[0],t,d,m,bp);t+=d});
+ var total=t-t0+.5;
+ if(CFG.type==='flute'){var PL=[196,293.66,220,293.66,196,261.63,220,293.66,196,293.66,261.63];
+  for(var q=0,pt=t0;pt<t0+total-1;q++,pt+=B*2){var po=ctx.createOscillator(),pg=ctx.createGain();po.type='triangle';po.frequency.value=PL[q%PL.length];pg.gain.setValueAtTime(0,pt);pg.gain.linearRampToValueAtTime(.1,pt+.01);pg.gain.exponentialRampToValueAtTime(.001,pt+1.6);po.connect(pg);pg.connect(m);po.start(pt);po.stop(pt+1.7)}}
+ play.setAttribute('aria-pressed','true');ico.setAttribute('d','M6 5h4v14H6zM14 5h4v14h-4z');
+ (function tick(){if(!ctx)return;var r=Math.min(1,(ctx.currentTime-t0)/total);prog.style.width=(r*100)+'%';if(r<1)raf=requestAnimationFrame(tick)})();
+ tm=setTimeout(stop,(total+1)*1000);
+}
+play.onclick=function(){ctx?stop():start()};
+document.getElementById('read').onclick=function(){var s=window.speechSynthesis;if(!s)return;if(s.speaking){s.cancel();return}var u=new SpeechSynthesisUtterance(CFG.en);u.lang='en-GB';u.rate=.92;s.speak(u)};
+})();</script></body></html>
